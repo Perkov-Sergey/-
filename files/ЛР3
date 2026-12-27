@@ -1,0 +1,101 @@
+1 задание
+#include <iostream>
+#include <vector> // Библиотека для использования векторов (динамических массивов)
+
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Russian"); // Подключение русского языка для вывода
+
+    int n;
+    cout << "Введите количество элементов (n): ";
+    cin >> n;
+
+    // Создаем вектор (массив) размера n
+    vector<int> numbers(n);
+    
+    cout << "Введите " << n << " целых чисел:" << endl;
+    for (int i = 0; i < n; i++) {
+        cin >> numbers[i];
+    }
+
+    long long sum = 0; // Используем long long, чтобы избежать переполнения при больших суммах
+
+    // Проходим по всем элементам и проверяем на нечетность
+    for (int i = 0; i < n; i++) {
+        // Если остаток от деления на 2 не равен 0, число нечетное
+        if (numbers[i] % 2 != 0) {
+            sum += numbers[i];
+        }
+    }
+
+    cout << "Сумма нечетных элементов: " << sum << endl;
+
+    return 0;
+}
+
+2 задание
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    // Переменная для текущего числа
+    int number;
+    
+    // Счетчики положительных и отрицательных чисел
+    int positive_count = 0;
+    int negative_count = 0;
+
+    cout << "Введите последовательность целых чисел (завершите вводом 0):" << endl;
+
+    // Считываем числа в цикле
+    while (cin >> number && number != 0) {
+        if (number > 0) {
+            positive_count++;
+        } else if (number < 0) {
+            negative_count++;
+        }
+        // Если число равно 0, цикл прервется сам (условие number != 0)
+    }
+
+    // Сравниваем результаты и выводим ответ
+    if (positive_count > negative_count) {
+        cout << "Положительных чисел больше." << endl;
+    } else if (negative_count > positive_count) {
+        cout << "Отрицательных чисел больше." << endl;
+    } else {
+        cout << "Положительных и отрицательных чисел одинаковое количество." << endl;
+    }
+
+    return 0;
+}
+
+3 задание
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    int n;
+    cout << "Введите количество слагаемых (n): ";
+    cin >> n;
+
+    long long S = 0; // Используем long long для избежания переполнения
+
+    // Цикл от 1 до n включительно
+    for (int i = 1; i <= n; i++) {
+        // Проверяем: если номер слагаемого кратен 3, то знак минус
+        if (i % 3 == 0) {
+            S -= i; // Вычитаем
+        } else {
+            S += i; // Прибавляем
+        }
+    }
+
+    cout << "Сумма S = " << S << endl;
+
+    return 0;
+}
